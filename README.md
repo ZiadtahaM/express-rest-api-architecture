@@ -1,6 +1,6 @@
-# Express REST API Architecture: Layered Enterprise Pattern
+# Express REST API Architecture: Controller, Service, Repository
 
-Architectural reference implementation for production-grade Node.js and Express services, enforcing strict Controller-Service-Repository separation, configuration management, and centralized middleware.
+A reference layout for Node.js and Express services: Controller, Service and Repository layers, a config module and shared middleware.
 
 ```mermaid
 graph TD
