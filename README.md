@@ -1,5 +1,9 @@
 # Express REST API Architecture: Controller, Service, Repository
 
+## Live Demo
+
+Base URL: https://express-rest-api-architecture.vercel.app - API only. Register/login via /api/auth routes; /api/users returns 401 without a bearer token, which is the auth working.
+
 A reference layout for Node.js and Express services: Controller, Service and Repository layers, a config module and shared middleware.
 
 ```mermaid
