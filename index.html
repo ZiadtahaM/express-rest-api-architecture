@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>express-rest-api-architecture</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>express-rest-api-architecture</h1>
+<p class="desc">Express reference layout with Controller, Service and Repository layers</p>
+
+<article><h1>Express REST API Architecture: Controller, Service, Repository</h1>
+<p>A reference layout for Node.js and Express services: Controller, Service and Repository layers, a config module and shared middleware.</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">TD</span>
+    <span class="pl-ent">Request</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>HTTP Request<span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Router</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>API Router Layer<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Router</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Middleware</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Auth, Logging &amp; Error Middleware<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Middleware</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Controller</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Controller Layer: HTTP Ingress<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Controller</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Config</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Environment Config Module<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Controller</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Service</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Business Service Layer<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Service</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Storage</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[(</span></span>Data Access Layer<span class="pl-pds"><span class="pl-sg">)]</span></span></span></pre></div>
+<h2>Architectural Layers</h2>
+<ul>
+<li><strong><code class="notranslate">src/config.js</code></strong>: Environment variable validation and application runtime configuration.</li>
+<li><strong><code class="notranslate">src/middleware/</code></strong>: Request correlation ID tracking, error handling, and security headers.</li>
+<li><strong><code class="notranslate">src/routes/</code></strong>: Route definitions mapping REST endpoints to dedicated controllers.</li>
+<li><strong><code class="notranslate">src/controllers/</code></strong>: HTTP request unwrapping, status code assignment, and response formatting.</li>
+</ul>
+<h2>Technology Stack</h2>
+<ul>
+<li><strong>Runtime</strong>: Node.js</li>
+<li><strong>Framework</strong>: Express.js</li>
+<li><strong>Pattern</strong>: Layered MVC / Clean Architecture</li>
+</ul>
+<h2>Running Locally</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npm install
+npm start</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/express-rest-api-architecture">View on GitHub</a></footer>
+</main></body></html>
